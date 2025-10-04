@@ -1,0 +1,151 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fonte */
+@import url('https://fonts.cdnfonts.com/css/poppins'); /*usando minha fonte preferida neste exercício*/
+
+body {
+    background-color: #FEF9F6;
+    color: #374151;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* Cabeçalho */
+.cabecalho-exercicio {
+    background: linear-gradient(90deg, #3B82F6, #60A5FA);
+    color: #fff;
+    padding: 1.5rem 0;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.cabecalho-exercicio h1 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.grid-texto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  
+  /* Responsividade solicitada em exercício */
+  @media (max-width: 400px) {
+    .grid-texto {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+
+/* Barra lateral, transfoei em horizontal em 27.09.2025 mas não alterei os nomes para não perder tempo*/
+.barra-lateral {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    background: #E0F2FE;
+    padding: 1rem;
+    border-top: 3px solid #60A5FA;
+    border-bottom: 3px solid #60A5FA;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+.barra-lateral h3 {
+    margin: 0;
+    color: #3B82F6;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.barra-lateral ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.barra-lateral li {
+    margin: 0;
+}
+
+.barra-lateral a {
+    text-decoration: none;
+    color: #374151;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.barra-lateral a:hover {
+    color: #3B82F6;
+}
+
+/* Layout conteúdo */
+.layout-pagina {
+    display: block; /* não vamos mais precisar de grid já que não há sidebar */
+    margin: 2rem 0;
+}
+
+.sobre img {
+    border-radius: 12px;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.grid-texto h1,
+.grid-texto h2 {
+    color: #3B82F6;
+    margin: 1rem 0 0.5rem;
+}
+
+.sobre p {
+    margin-bottom: 1rem;
+}
+
+/* Rodapé */
+.rodape-blog {
+    background: #3B82F6;
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 2rem;
+    border-top: 3px solid #60A5FA;
+}
+
+.rodape-blog p {
+    font-size: 0.9rem;
+}
+
+/* Responsividade - solicitado durante a segunda parte do exercício*/
+@media (max-width: 400px) {
+    .barra-lateral {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .barra-lateral ul {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+}

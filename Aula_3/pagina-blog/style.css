@@ -1,0 +1,116 @@
+/*Reset básico da tela*/
+*{
+    margin: 0;
+    padding: 0;
+}
+
+.container{
+    max-width: 1900px;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+/*Aplicando estilos do cabeçalho*/
+.cabecalho-blog{
+    background-color: rgb(235, 248, 235);
+    border-bottom: 2px solid coral;
+    padding: 10px 20px;
+    font-family: "poppins";
+}
+
+.cabecalho-blog nav{
+    display: flex; /* coloca os links em uma linha*/
+    justify-content: space-between;
+    align-items:center;
+
+}
+
+
+.cabecalho-blog h1{
+    font-family: "poppins";
+    font-size: xx-large;
+    color:coral
+}
+
+.cabecalho-blog a{
+    text-decoration: none; /* tira a formatação de sublinhado do link*/
+    color: inherit; /*tira a cor vermelha de quando clicamos no link*/
+    font-family: "poppins";
+    text-decoration: none;
+    }
+
+.cabecalho-blog ul {
+    list-style: none; /*tira a "bolinha" do marcador*/
+    display: flex; /*transforma a lista em um container flexível*/
+    gap: 20px; /*Adiciona um espaço entre cada item da lista*/
+    
+}
+
+/*Estilos de layout principal e conteúdo*/
+.conteudo-principal-blog {
+    padding: 20px 0; /*Ajusta o espaçamento entre o cabeçalho e conteúdo*/
+}
+
+.layout-blog {
+    display: flex; /*Vai permitir que a gente consiga colocar uma barra lateral*/
+    gap: 30px;
+}
+
+.post{
+    font-family: "poppins";
+    flex:3;
+    background-color: rgb(235, 248, 235);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px rgb(17, 24, 17)
+}
+
+.post h2{
+    font-family: "poppins";
+    font-size: large;
+    color:coral
+}
+
+.barra-lateral{
+    flex: 1;
+    font-family: "poppins";
+    background-color: rgb(235, 248, 235);
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px rgb(17, 24, 17);
+    
+}
+
+.barra-lateral a{
+    text-decoration: none;
+}
+
+.barra-lateral ul{
+    list-style: none;
+}
+
+.barra-lateral h3{
+    font-family: "poppins";
+    font-size: medium;
+    color:coral;
+    
+}
+
+.rodape-blog{
+    background-color: rgb(235, 248, 235);
+    gap: 10px;
+    margin: 20px;
+    padding: 0;
+
+}
+.rodape-blog p{
+    font-family: "poppins";
+    text-align: center;
+    color:coral;
+    padding: 2px 0;
+    font-size:small;
+}
+
+
+
+

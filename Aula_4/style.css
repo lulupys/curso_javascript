@@ -1,0 +1,133 @@
+/*Estilos geral para o corpo do site */
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+/*Exemplo se quisessemos alterar ouytras fontes como por exemplos ois h2*/
+h2{
+    color: #333;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/*CABEÇALHO* - Estilos gerais do cabeçalho*/
+.cabecalho-site{
+    display: flex; /*permite que os elementos dentro de um container
+    sejam organizados de forma flexível, permite ajustar o alinhamento e a distribuição de espaço*/
+    justify-content: space-between; /* ajustar os itens nas extremidades*/
+    align-items: center; /*Alinha os itens no centro vertical*/
+    background-color: #333;/*Cor do plano de fundo*/
+    color: #fff;/*Cor da fonte*/
+    padding: 20px; /*espaço interno entre o conteúdo do elenco*/
+}
+
+.cabecalho-site h1{
+    margin:0;
+}
+
+.cabecalho-site nav a {
+    color: #fff; /*cor do texto dos links*/
+    text-decoration: none;/*formatação do texto tira aquela cor azul do clique*/
+    margin-left: 20px;
+}
+
+.links:hover{
+    color:rgb(211, 142, 72);
+    text-decoration: underline;
+    cursor: grab;
+}
+
+/* CONTEÚDO PRINCIPAL*/
+/*Estilos aplicados com conteúdo principal do site*/
+.conteudo-principal{
+    display: flex;
+    flex-wrap: wrap; /*permite que as seções quebrem linha*/
+    justify-content: center;/*centraliza as seções*/
+    gap: 20px; /*espações externos entre as seções*/
+    padding: 20px;/*espaços internos entre os elementos das seções*/
+    color:#333
+    
+}
+/*CAIXA DE CONTEÚDO*/
+/*Estilos aplicados ao conteúdo das caixas de conteúdo*/
+.caixa-conteudo{
+    background-color: rgb(238, 232, 227);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgb(211, 142, 72);/*0 distancia entre a sombra e a caixa 4*/
+    flex: 1 1 300px; /*1 -> seção cresce até ocupar todo espaço disponível, 
+    1 seção diminui para ocupar o espaço disponível, 
+    XX px determina o valor inicial, tamanho base da largura*/
+    text-align: justify;
+}
+.caixa-conteudo:hover{
+    background-color: rgb(241, 239, 235);
+}
+
+.botao {
+    background-color: rgb(211, 142, 72);
+    color:#fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.botao:hover{
+    background-color: rgb(255, 170, 0);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgb(211, 142, 72);
+}
+
+.botao2 {
+    background-color: rgb(211, 142, 72);
+    color:#fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.botao2:hover{
+    background-color: rgb(255, 170, 0);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgb(211, 142, 72);
+}
+
+.botao3 {
+    background-color: rgb(211, 142, 72);
+    color:#fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.botao3:hover{
+    background-color: rgb(255, 170, 0);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgb(211, 142, 72);
+}
+
+.rodape-site{
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    
+}
+
+/*MEDIA QUERY funciona como um "se, então" para a responsividade, de forma que: se o site ticver a dimensão
+X então algum ajuste será aplicado no lauout ara garantir a consistencia e visibilidade das informações*/
+@media screen and (max-width: 580px) {
+    .cabecalho-site{
+        flex-direction: column;/*em telas menores, o cabeçalho se empilha*/
+        text-align: center;
+    }
+    .cabecalho-site nav{
+        margin-top: 10px;
+    }   
+}
