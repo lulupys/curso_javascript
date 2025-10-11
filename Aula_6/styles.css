@@ -1,0 +1,74 @@
+/* Reset básico */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f4f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* Centraliza o conteúdo na tela */
+.container {
+    max-width: 400px;
+    margin: 80px auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* sombra suave */
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Campos de entrada */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Mensagem de status */
+.mensagem-status {
+    font-size: 13px;
+    color: red;
+    margin-top: 5px;
+}
+
+/* Botão */
+button {
+    width: 100%;
+    background-color: #4da6ff; /* azul claro */
+    color: #fff; /* texto branco */
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Efeito ao passar o mouse */
+button:hover:not(:disabled) {
+    background-color: #1e90ff;
+}
+
+/* Estado desabilitado */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
