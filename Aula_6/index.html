@@ -13,17 +13,19 @@
             <form id="cadastroForm">
                 <div class="input-group">
                         <label for="email">E-mail:</label>
-                        <input type="email" id="email" nome="email"> required oninput="validarEmail()">
+                        <input type="email" id="email" nome="email" required oninput="validarEmail()">
                         <p id="mensagemErro" class="mensagem-status"></p>
+
                         <label for="password">Senha:</label>
-                        <input type="password" id="password" nome="password" required oninput="validarEmail">
-                        <lable for="passwordConfirmation">Confirmação de Senha:</lable>
+                        <input type="password" id="password" nome="password" required oninput="validarEmail()">
+
+                        <label for="passwordConfirmation">Confirmação de Senha:</label>
                         <input type="password" id="password" name="password>" required oninput="validarEmail()">
                         <p id="mensagemErroEmail" class="mensagem-status"></p>
                         
                 </div>
 
-                <button type="subimit" id="btnEnviar" disabled> Enviar Cadastro </button>
+                <button type="submit" id="btnEnviar" disabled> Enviar Cadastro </button>
             </form>
 
     </div>
