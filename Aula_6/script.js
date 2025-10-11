@@ -32,7 +32,7 @@ function validarEmail(){
         mensagemErro.textContent = "Email Válido!"
         mensagemErro.className = 'mensagem-status sucesso'
         isValido = true;
-        btnEnviar.disabled = !isValido
+        
  
     } else {
         //email inválido
@@ -40,5 +40,17 @@ function validarEmail(){
         mensagemErro.className = 'mensagem-status erro'
         isValido = false;
     }
+    btnEnviar.disabled = !isValido
+}    
+    //Passo 4: Fazer o envio do formulário e exibir um alerta de sucesso
+    document.getElementById('cadastroForm').addEventListener('submit', function(event){
+        event.preventDefault();
+        //se o botão enviar estiver habilitado, significa que a validação passou
+    if(!document.getElementById('btnEnviar').disabled){
+        alert('Cadastro enviado com sucesso: ' + document.getElementById('email').value)
+        // é aqui que faríamos uma chamada para uma API, por exemplo
+   }
 
-}
+})
+
+validarEmail()
