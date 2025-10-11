@@ -10,24 +10,32 @@
     <div class="container">
         <h1>Cadastro Simples</h1>
 
-            <form id="cadastroForm">
-                <div class="input-group">
-                        <label for="email">E-mail:</label>
-                        <input type="email" id="email" nome="email" required oninput="validarEmail()">
-                        <p id="mensagemErro" class="mensagem-status"></p>
-                </div>
+        <form id="cadastroForm">
+            <!-- Campo de e-mail -->
+            <div class="input-group">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required oninput="validarFormulario()">
+                <p id="mensagemErroEmail" class="mensagem-status"></p>
+            </div>
 
-                <button type="submit" id="btnEnviar" disabled> Enviar Cadastro </button>
-            </form>
+            <!-- Campo de senha -->
+            <div class="input-group">
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" required oninput="validarFormulario()">
+                <p id="mensagemErroSenha" class="mensagem-status"></p>
+            </div>
 
+            <!-- Campo de confirmação de senha -->
+            <div class="input-group">
+                <label for="confirmarSenha">Confirmar Senha:</label>
+                <input type="password" id="confirmarSenha" name="confirmarSenha" required oninput="validarFormulario()">
+                <p id="mensagemErroConfirmacao" class="mensagem-status"></p>
+            </div>
+
+            <button type="submit" id="btnEnviar" disabled>Enviar Cadastro</button>
+        </form>
     </div>
 
     <script src="script.js"></script>
-
 </body>
-
-
-
-
-
 </html>

@@ -1,4 +1,4 @@
-body{
+body {
     font-family: Arial, Helvetica, sans-serif;
     background-color: antiquewhite;
     display: flex;
@@ -8,39 +8,39 @@ body{
     min-height: 100vh;
 }
 
-.container{
+.container {
     background: #fff;
     padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 40px 8px gainsboro;
+    box-shadow: 0 4px 8px gainsboro;
     width: 350px;
 }
 
-h1{
+h1 {
     text-align: center;
     color: #333;
 }
 
-.input-group{
+.input-group {
     margin-bottom: 20px;
 }
 
-label{
+label {
     display: block;
     margin-block: 5px;
     font-weight: bold;
 }
 
-input[type="email"]{
+input[type="email"],
+input[type="password"] {
     width: 100%;
     padding: 10px;
-    border: 1 px solid #ccc;
+    border: 1px solid #ccc;
     border-radius: 4px;
-    box-sizing: border-box
-
+    box-sizing: border-box;
 }
 
-button{
+button {
     width: 100%;
     padding: 10px;
     background-color: #ccc;
@@ -52,23 +52,22 @@ button{
     transition: background-color 0.3s, opacity 0.3s;
 }
 
-button:hover:enabled{
+button:hover:enabled {
     background-color: #0056b3;
 }
 
-/*estilo de validação (interação com a tela*/
-.mensagem-status{
+.mensagem-status {
     margin-top: 5px;
-    font-size: xx-small;
+    font-size: 12px;
     height: 1.2em;
 }
 
-.erro{
+.erro {
     color: red;
     font-weight: bold;
 }
 
-.sucesso{
+.sucesso {
     color: green;
     font-weight: bold;
 }

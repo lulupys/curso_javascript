@@ -1,56 +1,73 @@
-//Função principal de validação que vai ser chamada pelo evento oninput do HTML
-function validarEmail(){
+function validarFormulario() {
+    const emailInput = document.getElementById('email');
+    const senhaInput = document.getElementById('senha');
+    const confirmarSenhaInput = document.getElementById('confirmarSenha');
 
-    // Passp 1: Capturar os elementos do DOM (tela)
-    //cria uma variável chamada emailImput, colocando o = significa que ele vai retornar uma referência do documento (document) contido na tela (.html), 
-    //pega o elemento pelo id que neste caso se chama email
-    const emailImput = document.getElementById('email')
-    const mensagemErro = document.getElementById('mensagemErro')
-    const btnEnviar = document.getElementById('btnEnviar')
+    const mensagemErroEmail = document.getElementById('mensagemErroEmail');
+    const mensagemErroSenha = document.getElementById('mensagemErroSenha');
+    const mensagemErroConfirmacao = document.getElementById('mensagemErroConfirmacao');
+    const btnEnviar = document.getElementById('btnEnviar');
 
-    // Passo 2: verificar o valor a ser validado
-    const email = emailImput.value.trim() //.trim() remove espaços em branco
+    // Pega valores
+    const email = emailInput.value.trim();
+    const senha = senhaInput.value.trim();
+    const confirmarSenha = confirmarSenhaInput.value.trim();
 
-    // validação para verificar se o formato de e-mail está correto (@email.com)
-    //regex -> expressão regular
+    // Expressão regular de e-mail
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    let isValido = false;
-    //todo endereço de email que for digitado, vai ser inválido
-    //ATÉ QUE a validação acuse que ele é valido
+    let emailValido = false;
+    let senhaValida = false;
+    let confirmacaoValida = false;
 
-    //Passo 3: Aplicar regras de validação
-
-    if(email == ""){
-        //Campo vazio não é um erro, mas também não é válido pra continuar
-        mensagemErro.textContent= "Digite seu e-mail para continuar."
-        // limpar as classes de sucesso/erro
-        mensagemErro.className="mensagem-status"
-        isValido = false         
-    }  else if (emailRegex.test(email)){
-        //email válido
-        mensagemErro.textContent = "Email Válido!"
-        mensagemErro.className = 'mensagem-status sucesso'
-        isValido = true;
-        
- 
+    // --- Validação do E-mail ---
+    if (email === "") {
+        mensagemErroEmail.textContent = "Digite seu e-mail para continuar.";
+        mensagemErroEmail.className = "mensagem-status";
+    } else if (emailRegex.test(email)) {
+        mensagemErroEmail.textContent = "E-mail válido!";
+        mensagemErroEmail.className = "mensagem-status sucesso";
+        emailValido = true;
     } else {
-        //email inválido
-        mensagemErro.textContent = "email Inválido!"
-        mensagemErro.className = 'mensagem-status erro'
-        isValido = false;
+        mensagemErroEmail.textContent = "E-mail inválido!";
+        mensagemErroEmail.className = "mensagem-status erro";
     }
-    btnEnviar.disabled = !isValido
-}    
-    //Passo 4: Fazer o envio do formulário e exibir um alerta de sucesso
-    document.getElementById('cadastroForm').addEventListener('submit', function(event){
-        event.preventDefault();
-        //se o botão enviar estiver habilitado, significa que a validação passou
-    if(!document.getElementById('btnEnviar').disabled){
-        alert('Cadastro enviado com sucesso: ' + document.getElementById('email').value)
-        // é aqui que faríamos uma chamada para uma API, por exemplo
-   }
 
-})
+    // --- Validação da Senha ---
+    if (senha === "") {
+        mensagemErroSenha.textContent = "Digite uma senha.";
+        mensagemErroSenha.className = "mensagem-status";
+    } else if (senha.length < 6) {
+        mensagemErroSenha.textContent = "A senha deve ter pelo menos 6 caracteres.";
+        mensagemErroSenha.className = "mensagem-status erro";
+    } else {
+        mensagemErroSenha.textContent = "Senha válida!";
+        mensagemErroSenha.className = "mensagem-status sucesso";
+        senhaValida = true;
+    }
 
-validarEmail()
+    // --- Confirmação da Senha ---
+    if (confirmarSenha === "") {
+        mensagemErroConfirmacao.textContent = "Confirme sua senha.";
+        mensagemErroConfirmacao.className = "mensagem-status";
+    } else if (confirmarSenha !== senha) {
+        mensagemErroConfirmacao.textContent = "As senhas não coincidem.";
+        mensagemErroConfirmacao.className = "mensagem-status erro";
+    } else if (senhaValida) {
+        mensagemErroConfirmacao.textContent = "Senhas conferem!";
+        mensagemErroConfirmacao.className = "mensagem-status sucesso";
+        confirmacaoValida = true;
+    }
+
+    // Habilita o botão somente se tudo estiver válido
+    btnEnviar.disabled = !(emailValido && senhaValida && confirmacaoValida);
+}
+
+// Envio do formulário
+document.getElementById('cadastroForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (!document.getElementById('btnEnviar').disabled) {
+        alert('Cadastro enviado com sucesso para: ' + document.getElementById('email').value);
+    }
+});
