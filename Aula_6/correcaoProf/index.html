@@ -13,14 +13,17 @@
             <form id="cadastroForm">
                 <div class="input-group">
                         <label for="email">E-mail:</label>
-                        <input type="email" id="email" nome="email" required oninput="c()">
+                        <input type="email" id="email" nome="email" required oninput="validarEmail()">
                         <p id="mensagemErro" class="mensagem-status"></p>
                 </div>
 
-                <button type="subimit" id="btnEnviar" disabled> Enviar Cadastro </button>
+                <button type="submit" id="btnEnviar" disabled> Enviar Cadastro </button>
             </form>
 
     </div>
+
+    <script src="script.js"></script>
+
 </body>
 
 
